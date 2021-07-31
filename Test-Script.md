@@ -34,3 +34,32 @@ loop:Destroy()
 wait(9)
 con:Disconnect(); print("Removed chat listener!")
 ```
+
+The test script below shows how to create a randomly colored part that changes colors.
+
+```lua
+-- ./utility
+local utility = require(script.Parent.utility.client)
+local require, new, service = utility.require, utility.new, utility.service
+-- END ./utility
+
+new.Instance("Part", service.Workspace, function(self)
+	self.BrickColor = BrickColor.new("Really red")
+	self.Position = Vector3.new(0, 10, 0)
+	self.Material = new.Material("SmoothPlastic")
+	self.Name = "Part" .. new.Seed()
+	
+	local lastTransparency = 0
+	new.WhileTrueLoop(0.5, function()
+		new.TweenServiceTween(self, TweenInfo.new(0.4), {
+			Color = BrickColor.Random().Color,
+			Transparency = lastTransparency
+		})
+		
+		if (lastTransparency == 0) then 
+			lastTransparency = 0.2;
+		else 
+			lastTransparency = 0; end
+	end)
+end)
+```
