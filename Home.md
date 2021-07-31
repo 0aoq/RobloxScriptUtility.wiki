@@ -1,6 +1,6 @@
 Roblox Script Utility is a basic set of module scripts for Roblox that aims at making certain tasks that are just normally annoying to set up, very easy and simple to create and maintain.
 
-The utility can be called easily by just requiring the main client.
+The utility module can be called easily by just requiring the main client, and loading the resources needed from it.
 
 ```lua
 -- ./utility
